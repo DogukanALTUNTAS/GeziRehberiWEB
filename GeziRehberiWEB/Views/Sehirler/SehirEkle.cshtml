@@ -1,0 +1,34 @@
+﻿@using GeziRehberiWEB.ViewModels
+@model SehirViewModel
+@{
+    ViewBag.Title = "SehirEkle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>SehirEkle</h2>
+
+@using (Html.BeginForm("SehirEkle", "Sehirler", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.sehir.SehirAdi)
+        @Html.TextBoxFor(m => m.sehir.SehirAdi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.sehir.SehirNufusu)
+        @Html.TextBoxFor(m => m.sehir.SehirNufusu, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.sehir.BolgeID)
+        @Html.DropDownListFor(m => m.sehir.BolgeID, new SelectList(Model.bolgeler, "ID", "BolgeAdi"), new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <input type="file" name="SehirFoto" />
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Kaydet" class="btn btn-success" />
+    </div>
+}

@@ -1,0 +1,31 @@
+﻿@using GeziRehberiWEB.ViewModels
+@model GezilecekViewModel
+@{
+    ViewBag.Title = "GezilecekEkle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>GezilecekEkle</h2>
+
+@using (Html.BeginForm("GezilecekEkle", "Gezilecek", FormMethod.Post))
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.gezilecek.GezilecekYerAdi)
+        @Html.TextBoxFor(m => m.gezilecek.GezilecekYerAdi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.gezilecek.GezilecekYerAciklamasi)
+        @Html.TextBoxFor(m => m.gezilecek.GezilecekYerAciklamasi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.gezilecek.SehirID)
+        @Html.DropDownListFor(m => m.gezilecek.SehirID, new SelectList(Model.sehir,"ID","SehirAdi"), new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-success">İlerle</button>
+    </div>
+}
+

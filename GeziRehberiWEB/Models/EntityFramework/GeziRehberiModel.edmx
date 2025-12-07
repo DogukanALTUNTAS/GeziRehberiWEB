@@ -1,0 +1,438 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="GeziRehberiMVCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bolgeler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BolgeAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BolgeFoto" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Favoriler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GezilecekYerID" Type="int" Nullable="false" />
+          <Property Name="KullaniciID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Fotograflar">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GezilecekYerID" Type="int" Nullable="false" />
+          <Property Name="FotografYolu" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="GezilecekYerler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GezilecekYerAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GezilecekYerAciklamasi" Type="nvarchar" MaxLength="500" />
+          <Property Name="SehirID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kullanicilar">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KullaniciAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Sifre" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Adi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Soyadi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DogumTarihi" Type="datetime" />
+          <Property Name="ePosta" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="isAdmin" Type="bit" Nullable="false" />
+          <Property Name="ProfilFoto" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Sehirler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SehirAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SehirNufusu" Type="int" Nullable="false" />
+          <Property Name="SehirFoto" Type="nvarchar" MaxLength="500" />
+          <Property Name="BolgeID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <Association Name="FK_Favoriler_GezilecekYerler">
+          <End Role="GezilecekYerler" Type="Self.GezilecekYerler" Multiplicity="1" />
+          <End Role="Favoriler" Type="Self.Favoriler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GezilecekYerler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Favoriler">
+              <PropertyRef Name="GezilecekYerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Favoriler_Kullanicilar">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Favoriler" Type="Self.Favoriler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Favoriler">
+              <PropertyRef Name="KullaniciID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Fotograflar_GezilecekYerler">
+          <End Role="GezilecekYerler" Type="Self.GezilecekYerler" Multiplicity="1" />
+          <End Role="Fotograflar" Type="Self.Fotograflar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GezilecekYerler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Fotograflar">
+              <PropertyRef Name="GezilecekYerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GezilecekYerler_Sehirler">
+          <End Role="Sehirler" Type="Self.Sehirler" Multiplicity="1" />
+          <End Role="GezilecekYerler" Type="Self.GezilecekYerler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sehirler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GezilecekYerler">
+              <PropertyRef Name="SehirID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sehirler_Bolgeler">
+          <End Role="Bolgeler" Type="Self.Bolgeler" Multiplicity="1" />
+          <End Role="Sehirler" Type="Self.Sehirler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolgeler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sehirler">
+              <PropertyRef Name="BolgeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GeziRehberiMVCModelStoreContainer">
+          <EntitySet Name="Bolgeler" EntityType="Self.Bolgeler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Favoriler" EntityType="Self.Favoriler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Fotograflar" EntityType="Self.Fotograflar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GezilecekYerler" EntityType="Self.GezilecekYerler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kullanicilar" EntityType="Self.Kullanicilar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sehirler" EntityType="Self.Sehirler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Favoriler_GezilecekYerler" Association="Self.FK_Favoriler_GezilecekYerler">
+            <End Role="GezilecekYerler" EntitySet="GezilecekYerler" />
+            <End Role="Favoriler" EntitySet="Favoriler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Favoriler_Kullanicilar" Association="Self.FK_Favoriler_Kullanicilar">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Favoriler" EntitySet="Favoriler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Fotograflar_GezilecekYerler" Association="Self.FK_Fotograflar_GezilecekYerler">
+            <End Role="GezilecekYerler" EntitySet="GezilecekYerler" />
+            <End Role="Fotograflar" EntitySet="Fotograflar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GezilecekYerler_Sehirler" Association="Self.FK_GezilecekYerler_Sehirler">
+            <End Role="Sehirler" EntitySet="Sehirler" />
+            <End Role="GezilecekYerler" EntitySet="GezilecekYerler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sehirler_Bolgeler" Association="Self.FK_Sehirler_Bolgeler">
+            <End Role="Bolgeler" EntitySet="Bolgeler" />
+            <End Role="Sehirler" EntitySet="Sehirler" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GeziRehberiMVCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Bolgeler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BolgeAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BolgeFoto" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Sehirler" Relationship="Self.FK_Sehirler_Bolgeler" FromRole="Bolgeler" ToRole="Sehirler" />
+        </EntityType>
+        <EntityType Name="Favoriler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GezilecekYerID" Type="Int32" Nullable="false" />
+          <Property Name="KullaniciID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GezilecekYerler" Relationship="Self.FK_Favoriler_GezilecekYerler" FromRole="Favoriler" ToRole="GezilecekYerler" />
+          <NavigationProperty Name="Kullanicilar" Relationship="Self.FK_Favoriler_Kullanicilar" FromRole="Favoriler" ToRole="Kullanicilar" />
+        </EntityType>
+        <EntityType Name="Fotograflar">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GezilecekYerID" Type="Int32" Nullable="false" />
+          <Property Name="FotografYolu" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GezilecekYerler" Relationship="Self.FK_Fotograflar_GezilecekYerler" FromRole="Fotograflar" ToRole="GezilecekYerler" />
+        </EntityType>
+        <EntityType Name="GezilecekYerler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GezilecekYerAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GezilecekYerAciklamasi" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SehirID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Favoriler" Relationship="Self.FK_Favoriler_GezilecekYerler" FromRole="GezilecekYerler" ToRole="Favoriler" />
+          <NavigationProperty Name="Fotograflar" Relationship="Self.FK_Fotograflar_GezilecekYerler" FromRole="GezilecekYerler" ToRole="Fotograflar" />
+          <NavigationProperty Name="Sehirler" Relationship="Self.FK_GezilecekYerler_Sehirler" FromRole="GezilecekYerler" ToRole="Sehirler" />
+        </EntityType>
+        <EntityType Name="Kullanicilar">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KullaniciAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Sifre" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Adi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Soyadi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DogumTarihi" Type="DateTime" Precision="3" />
+          <Property Name="ePosta" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="isAdmin" Type="Boolean" Nullable="false" />
+          <Property Name="ProfilFoto" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Favoriler" Relationship="Self.FK_Favoriler_Kullanicilar" FromRole="Kullanicilar" ToRole="Favoriler" />
+        </EntityType>
+        <EntityType Name="Sehirler">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SehirAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SehirNufusu" Type="Int32" Nullable="false" />
+          <Property Name="SehirFoto" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BolgeID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Bolgeler" Relationship="Self.FK_Sehirler_Bolgeler" FromRole="Sehirler" ToRole="Bolgeler" />
+          <NavigationProperty Name="GezilecekYerler" Relationship="Self.FK_GezilecekYerler_Sehirler" FromRole="Sehirler" ToRole="GezilecekYerler" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK_Sehirler_Bolgeler">
+          <End Role="Bolgeler" Type="Self.Bolgeler" Multiplicity="1" />
+          <End Role="Sehirler" Type="Self.Sehirler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bolgeler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sehirler">
+              <PropertyRef Name="BolgeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Favoriler_GezilecekYerler">
+          <End Role="GezilecekYerler" Type="Self.GezilecekYerler" Multiplicity="1" />
+          <End Role="Favoriler" Type="Self.Favoriler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GezilecekYerler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Favoriler">
+              <PropertyRef Name="GezilecekYerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Favoriler_Kullanicilar">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Favoriler" Type="Self.Favoriler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Favoriler">
+              <PropertyRef Name="KullaniciID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Fotograflar_GezilecekYerler">
+          <End Role="GezilecekYerler" Type="Self.GezilecekYerler" Multiplicity="1" />
+          <End Role="Fotograflar" Type="Self.Fotograflar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GezilecekYerler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Fotograflar">
+              <PropertyRef Name="GezilecekYerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GezilecekYerler_Sehirler">
+          <End Role="Sehirler" Type="Self.Sehirler" Multiplicity="1" />
+          <End Role="GezilecekYerler" Type="Self.GezilecekYerler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sehirler">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GezilecekYerler">
+              <PropertyRef Name="SehirID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GeziRehberiMVCEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Bolgeler" EntityType="Self.Bolgeler" />
+          <EntitySet Name="Favoriler" EntityType="Self.Favoriler" />
+          <EntitySet Name="Fotograflar" EntityType="Self.Fotograflar" />
+          <EntitySet Name="GezilecekYerler" EntityType="Self.GezilecekYerler" />
+          <EntitySet Name="Kullanicilar" EntityType="Self.Kullanicilar" />
+          <EntitySet Name="Sehirler" EntityType="Self.Sehirler" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <AssociationSet Name="FK_Sehirler_Bolgeler" Association="Self.FK_Sehirler_Bolgeler">
+            <End Role="Bolgeler" EntitySet="Bolgeler" />
+            <End Role="Sehirler" EntitySet="Sehirler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Favoriler_GezilecekYerler" Association="Self.FK_Favoriler_GezilecekYerler">
+            <End Role="GezilecekYerler" EntitySet="GezilecekYerler" />
+            <End Role="Favoriler" EntitySet="Favoriler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Favoriler_Kullanicilar" Association="Self.FK_Favoriler_Kullanicilar">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Favoriler" EntitySet="Favoriler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Fotograflar_GezilecekYerler" Association="Self.FK_Fotograflar_GezilecekYerler">
+            <End Role="GezilecekYerler" EntitySet="GezilecekYerler" />
+            <End Role="Fotograflar" EntitySet="Fotograflar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GezilecekYerler_Sehirler" Association="Self.FK_GezilecekYerler_Sehirler">
+            <End Role="Sehirler" EntitySet="Sehirler" />
+            <End Role="GezilecekYerler" EntitySet="GezilecekYerler" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GeziRehberiMVCModelStoreContainer" CdmEntityContainer="GeziRehberiMVCEntities1">
+          <EntitySetMapping Name="Bolgeler">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.Bolgeler">
+              <MappingFragment StoreEntitySet="Bolgeler">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="BolgeAdi" ColumnName="BolgeAdi" />
+                <ScalarProperty Name="BolgeFoto" ColumnName="BolgeFoto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Favoriler">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.Favoriler">
+              <MappingFragment StoreEntitySet="Favoriler">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="GezilecekYerID" ColumnName="GezilecekYerID" />
+                <ScalarProperty Name="KullaniciID" ColumnName="KullaniciID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Fotograflar">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.Fotograflar">
+              <MappingFragment StoreEntitySet="Fotograflar">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="GezilecekYerID" ColumnName="GezilecekYerID" />
+                <ScalarProperty Name="FotografYolu" ColumnName="FotografYolu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GezilecekYerler">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.GezilecekYerler">
+              <MappingFragment StoreEntitySet="GezilecekYerler">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="GezilecekYerAdi" ColumnName="GezilecekYerAdi" />
+                <ScalarProperty Name="GezilecekYerAciklamasi" ColumnName="GezilecekYerAciklamasi" />
+                <ScalarProperty Name="SehirID" ColumnName="SehirID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kullanicilar">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.Kullanicilar">
+              <MappingFragment StoreEntitySet="Kullanicilar">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="KullaniciAdi" ColumnName="KullaniciAdi" />
+                <ScalarProperty Name="Sifre" ColumnName="Sifre" />
+                <ScalarProperty Name="Adi" ColumnName="Adi" />
+                <ScalarProperty Name="Soyadi" ColumnName="Soyadi" />
+                <ScalarProperty Name="DogumTarihi" ColumnName="DogumTarihi" />
+                <ScalarProperty Name="ePosta" ColumnName="ePosta" />
+                <ScalarProperty Name="isAdmin" ColumnName="isAdmin" />
+                <ScalarProperty Name="ProfilFoto" ColumnName="ProfilFoto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sehirler">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.Sehirler">
+              <MappingFragment StoreEntitySet="Sehirler">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SehirAdi" ColumnName="SehirAdi" />
+                <ScalarProperty Name="SehirNufusu" ColumnName="SehirNufusu" />
+                <ScalarProperty Name="SehirFoto" ColumnName="SehirFoto" />
+                <ScalarProperty Name="BolgeID" ColumnName="BolgeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="GeziRehberiMVCModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

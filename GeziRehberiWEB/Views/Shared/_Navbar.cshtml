@@ -1,0 +1,69 @@
+﻿@using GeziRehberiWEB.Models.EntityFramework
+@*<nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Gezi Rehberi Web</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li class="active"><a href="/Home/Index">Bölgeler</a></li>
+                <li><a href="/Kullanicilar/Giris">Giriş Yap</a></li>
+                <li><a href="/Kullanicilar/Kayit">Kayıt Ol</a></li>
+                <li><a href="/Kullanicilar/Cikis">Çıkış Yap</a></li>
+                <li><a href="#">Hoşgeldin @HttpContext.Current.User.Identity.Name</a></li>
+            </ul>
+        </div>
+    </nav>*@
+
+<link href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+
+@{
+    var user = Session["user"] as Kullanicilar;
+}
+
+<nav class="navbar navbar-inverse" role="navigation">
+    <div class="container">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-brand-centered">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <div class="navbar-brand navbar-brand-centered active"><a href="/Home/Index/" style="text-decoration:none;">Gezi Rehberi WEB</a></div>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="navbar-brand-centered">
+            <ul class="nav navbar-nav">
+                @if (user != null)
+                {
+                    <li><a href="/Bolgeler/BolgeleriListele/">Bölgeler</a></li>
+                    <li><a href="/Sehirler/TumSehirleriListele/">Şehirler</a></li>
+                    <li><a href="/Gezilecek/TumGezilecekleriListele/">Gezilecek Yerler</a></li>
+                }
+                else
+                {
+                    <li><a href="/Kullanicilar/Giris/">Giriş Yap</a></li>
+                    <li><a href="/Kullanicilar/Kayit/">Kayıt Ol</a></li>
+                }
+
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                @if (user != null)
+                {
+                    <li><a href="/Kullanicilar/Profilim/">Hoşgeldin @HttpContext.Current.User.Identity.Name</a></li>
+                    if (user.isAdmin)
+                    {
+                        <li><a href="/Kullanicilar/YonetimPaneli/">Yönetim</a></li>
+                    }
+                <li><a href="/Favori/Favorilerim/">Favorilerim</a></li>
+                <li><a href="/Kullanicilar/Cikis/">Çıkış Yap</a></li>
+                }
+            </ul>
+        </div><!-- /.navbar-collapse -->
+    </div><!-- /.container-fluid -->
+</nav>

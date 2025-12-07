@@ -1,0 +1,56 @@
+﻿@using GeziRehberiWEB.Models.EntityFramework
+@model List<Sehirler>
+@{
+    ViewBag.Title = "SehirListele";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>SehirListele</h2>
+
+<div class="container">
+    <div class="col-md-12">
+        @foreach (var sehir in Model)
+        {
+            <div class="col-md-3">
+                <h4 class="text-center">@sehir.SehirAdi</h4>
+                <!-- Trigger the modal with a button -->
+                <button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#@sehir.ID">
+                    <img src="@sehir.SehirFoto" class="img-thumbnail" style="height: 200px; width: 400px;" alt="@sehir.SehirAdi">
+                </button>
+            </div>
+
+            <!-- Modal -->
+            <div id="@sehir.ID" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title text-center">@sehir.SehirAdi</h4>
+                        </div>
+                        <div class="modal-body">
+                            <p>Şehir Adı: @sehir.SehirAdi</p>
+                            <p>Şehir Nüfusu: @sehir.SehirNufusu</p>
+                                <a href="/Gezilecek/GezilecekListele/@sehir.ID">
+                                    <p>Gezilecek Yer Sayısı: @sehir.GezilecekYerler.Count (Görüntülemek için Tıklayınız)</p>
+                                </a>
+                            <div class="container">
+                                <img src="@sehir.SehirFoto" alt="@sehir.SehirAdi" style="width:540px;height:540px;" />
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Kapat</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        }
+        <br />
+    </div>
+
+</div>
+
+

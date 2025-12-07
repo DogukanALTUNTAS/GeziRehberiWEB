@@ -1,0 +1,17 @@
+﻿@using GeziRehberiWEB.Models.EntityFramework
+@model Fotograflar
+@{
+    ViewBag.Title = "FotoEkle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>FotoEkle</h2>
+
+@using(Html.BeginForm("FotoEkle", "Fotograf", FormMethod.Post, new { enctype = "multipart/form-data" }))
+ {
+    @Html.HiddenFor(m=>m.GezilecekYerID)
+    <input type="file" name="FotoYolu"/>
+    <hr />
+    <input type="submit" value="Kaydet" class="btn btn-success"/>
+ }
+

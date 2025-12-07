@@ -1,0 +1,76 @@
+﻿@using GeziRehberiWEB.Models.EntityFramework
+@model Kullanicilar
+@{
+    ViewBag.Title = "Profilim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Profilim</h2>
+
+<link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+
+<div class="container">
+    <div class="row">
+        <div class="panel panel-default">
+            <div class="panel-heading">  <h4>Profilim</h4></div>
+            <div class="panel-body">
+                <div class="col-md-4 col-xs-12 col-sm-6 col-lg-4">
+                    @if (Model.ProfilFoto != null)
+                    {
+                        <img alt="User Pic" src="@Model.ProfilFoto" id="profile-image1" class="img-circle img-responsive">
+                    }
+                    else
+                    {
+                        <img alt="User Pic" src="~/Images/profile.png" id="profile-image1" class="img-circle img-responsive">
+                    }
+
+                </div>
+                <div class="col-md-8 col-xs-12 col-sm-6 col-lg-8">
+                    <div class="container">
+                        <h2>@Model.Adi @Model.Soyadi</h2>
+                        @if (Model.isAdmin)
+                        {
+                            <p><b>Yönetici</b></p>
+                        }
+                        else
+                        {
+                            <p><b>Üye</b></p>
+                        }
+
+
+
+                    </div>
+                    <hr>
+                    <ul class="container details">
+                        <li><p><span class="glyphicon glyphicon-user one" style="width:50px;"></span>@Model.KullaniciAdi</p></li>
+                        <li><p><span class="glyphicon glyphicon-envelope one" style="width:50px;"></span>@Model.ePosta</p></li>
+                    </ul>
+                    <hr>
+                    <div class="col-sm-5 col-xs-6 tital ">Kayıt Olma Tarihi: @Model.DogumTarihi</div>
+                </div>
+                <div class="col-md-12">
+                    <br />
+                </div>
+                <div class="col-md-4 col-xs-12 col-sm-6 col-lg-4 col-md-offset-1">
+                    @using (Html.BeginForm("ProfilFotoEkle", "Kullanicilar", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.HiddenFor(m=>m.ID)
+                        @Html.HiddenFor(m=>m.KullaniciAdi)
+                        @Html.HiddenFor(m=>m.Sifre)
+                        @Html.HiddenFor(m=>m.Adi)
+                        @Html.HiddenFor(m=>m.Soyadi)
+                        @Html.HiddenFor(m=>m.DogumTarihi)
+                        @Html.HiddenFor(m=>m.ePosta)
+                        @Html.HiddenFor(m=>m.isAdmin)
+                        <input type="file" name="ProfilFoto" />
+                        <br />
+                        <input type="submit" value="Profil Fotoğrafını Değiştir" class="btn btn-warning btn-sm" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

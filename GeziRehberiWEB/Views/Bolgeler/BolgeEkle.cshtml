@@ -1,0 +1,25 @@
+﻿@using GeziRehberiWEB.Models.EntityFramework
+@model Bolgeler
+@{
+    ViewBag.Title = "BolgeEkle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>BolgeEkle</h2>
+
+@using (Html.BeginForm("BolgeEkle", "Bolgeler", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.BolgeAdi)
+        @Html.TextBoxFor(m => m.BolgeAdi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <input type="file" name="BolgeFoto" />
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Kaydet" class="btn btn-success" />
+    </div>
+}
+
